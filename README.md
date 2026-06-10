@@ -1,76 +1,85 @@
-# Django ToDo list
+# Kubernetes Deployment of Django ToDo Application
 
-This is a to-do list web application with the basic features of most web apps, i.e., accounts/login, API, and interactive UI. To do this task, you will need:
+## Overview
 
-- CSS | [Skeleton](http://getskeleton.com/)
-- JS  | [jQuery](https://jquery.com/)
+A cloud-native deployment project focused on packaging, configuring, and deploying a Django-based ToDo application and MySQL database on Kubernetes using Helm. The project demonstrates Kubernetes administration, Helm chart development, infrastructure automation, application scaling, storage management, and workload scheduling.
 
-## Explore
+## Project Highlights
 
-Try it out by installing the requirements (the following commands work only with Python 3.8 and higher, due to Django 4):
+* Deployed a containerized Django application on Kubernetes.
+* Developed reusable Helm charts for application deployment and configuration management.
+* Created a dedicated MySQL sub-chart with StatefulSet deployment.
+* Implemented Kubernetes RBAC and Service Account configuration.
+* Configured Horizontal Pod Autoscaling (HPA) for application scalability.
+* Managed persistent storage using Persistent Volumes (PV) and Persistent Volume Claims (PVC).
+* Implemented Kubernetes node scheduling using Affinity, Taints, and Tolerations.
+* Automated deployment and environment bootstrap processes.
+* Established chart dependencies between application and database services.
 
-```
-pip install -r requirements.txt
-```
+## Technologies Used
 
-Create a database schema:
+### Application
 
-```
-python manage.py migrate
-```
+* Python
+* Django
+* Django REST Framework
+* MySQL
 
-And then start the server (default is http://localhost:8000):
+### Containerization
 
-```
-python manage.py runserver
-```
+* Docker
 
-You can now browse the [API](http://localhost:8000/api/) or start on the [landing page](http://localhost:8000/).
+### Kubernetes
 
-## Task
+* Kubernetes
+* Kind (Kubernetes in Docker)
+* Deployments
+* StatefulSets
+* Services
+* ConfigMaps
+* Secrets
+* Persistent Volumes (PV)
+* Persistent Volume Claims (PVC)
+* Horizontal Pod Autoscaler (HPA)
+* RBAC
+* Service Accounts
+* Node Affinity
+* Taints & Tolerations
 
-Create a Kubernetes manifest for a pod that will contain a ToDo app container:
+### Infrastructure as Code
 
-1. Fork this repository.
-1. Use `kind` to spin up a cluster from a `cluster.yml` configuration file.
-1. Inspect Nodes for Labels and Taints
-1. Taint nodes labeled with `app=mysql` with `app=mysql:NoSchedule`
-1. Create a helm chart named `todoapp` inside a `helm-chart` directory
-1. `todoapp` helm chart requirements:
-    1. Namespace name should be controlled from a `values.yaml` file
-    1. Use `.Chart.Name` as a prefix for all resources names
-    1. Secrets should be controlled from a `values.yaml` file
-    1. Secrets `data` should be popualted by a `range` function
-    1. Inside the deployment use `range` to map secrets as environment variables
-    1. Resources requests and limits should controlled from a `values.yaml` file
-    1. RollingUpdate parameters should be controlled from a `values.yaml` file
-    1. Image repository and tag should be controlled from a `values.yaml` file
-    1. Deployment node affinity parameters should be controlled from a `values.yaml` file (key and values)
-    1. `hpa` min and max replicas should be controlled from a `values.yaml` file
-    1. `hpa` average CPU and Memory utilization should be controlled from a `values.yaml` file
-    1. `pv` capacity should be controlled from a `values.yaml` file
-    1. `pvc` requests storage should be controlled from a `values.yaml` file
-    1. Service Account Name inside both `Deployment` and all rbac objects should be controlled from a `values.yaml` file
-1. Create a sub-chart called `mysql` inside a `charts` directory of the `todoapp` helm chart
-1. `mysql` helm chart requirements:
-    1. Namespace name should be controlled from a `values.yaml` file
-    1. Use `.Chart.Name` as a prefix for all resource names
-    1. Secrets should be controlled from a `values.yaml` file
-    1. Secrets `data` should be populated by a `range` function
-    1. StateFulSet's Replicas should be controlled from a `values.yaml` file
-    1. Image repository and tag should be controlled from a `values.yaml` file
-    1. `pvc` requests storage should be controlled from a `values.yaml` file
-    1. Affinity and Toleration parameters should be controlled from a `values.yaml` file
-    1. Resource requests and limits should controlled from a `values.yaml` file
-1. Add explicit dependencies between `todoapp` and `mysql` charts
-    1. Inside the `Chart.yaml` file of todoapp chart, add lines
-        ```
-        dependencies:
-        - name: mysql
-        ```
+* Helm
+* Helm Subcharts
+* Helm Templating
+* YAML Configuration Management
 
-10. `bootstrap.sh` should contain all commands to deploy prerequisites and the `todoapp` helm chart
-11. Deploy the helm chart to your `kind` cluster
-11. Run the command `kubectl get all,cm,secret,ing -A` and put the output in a file called `output.log` in the root of the repository
-12. Create the `INSTRUCTION.md` file with instructions on how to validate the changes
-13. Create PR with your changes and attach it for validation on a platform.
+### Automation
+
+* Bash Scripting
+* Deployment Automation
+
+## Architecture
+
+The solution consists of:
+
+* Django application deployed through a Helm chart
+* MySQL database deployed as a Helm sub-chart
+* Persistent storage for database workloads
+* Autoscaling configuration for application workloads
+* Configurable resource requests and limits
+* Kubernetes-native security and access controls
+* Automated deployment workflow
+
+## Key DevOps Skills Demonstrated
+
+* Kubernetes Cluster Management
+* Helm Chart Development
+* Infrastructure as Code (IaC)
+* Container Orchestration
+* Application Scaling
+* Storage Management
+* Secrets Management
+* RBAC Configuration
+* Workload Scheduling
+* Deployment Automation
+* Cloud-Native Architecture Design
